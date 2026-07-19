@@ -1,0 +1,31 @@
+resources:
+  jobs:
+    Project_Earthquake_Survey:
+      name: Project_Earthquake_Survey
+      tasks:
+        - task_key: Ingestion_Bronze
+          notebook_task:
+            notebook_path: /Workspace/Project_earthquake_survey/Project_earthquake_survey/project_earquake_bundle/src/notebooks/Ingestion_Bronze
+            base_parameters:
+              catalog_name: earthquake
+            source: WORKSPACE
+        - task_key: Bronze_Silver_EarthQuake
+          depends_on:
+            - task_key: Ingestion_Bronze
+          pipeline_task:
+            pipeline_id: 1f920be2-42f2-4f17-84e1-68a2d826ae3a
+        - task_key: project_EarthQuake_Dashboard
+          depends_on:
+            - task_key: Bronze_Silver_EarthQuake
+          dashboard_task:
+            subscription:
+              subscribers:
+                - user_name: darunnatarajan@gmail.com
+            warehouse_id: bc684fb399273e6b
+            dashboard_id: 01f1716522611067afccda9df1dcd452
+      queue:
+        enabled: true
+      parameters:
+        - name: catalog_name
+          default: earthquake
+      performance_target: PERFORMANCE_OPTIMIZED

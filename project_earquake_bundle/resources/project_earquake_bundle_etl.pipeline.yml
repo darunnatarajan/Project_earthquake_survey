@@ -1,0 +1,21 @@
+# The main pipeline for project_earquake_bundle
+
+resources:
+  pipelines:
+    project_earquake_bundle_etl:
+      name: project_earquake_bundle_etl
+      catalog: ${var.catalog}
+      schema: ${var.schema}
+      root_path: "../src/DLT_pipelines/Bronze_Silver"
+
+      libraries:
+        - glob:
+            include: ../src/DLT_pipelines/Bronze_Silver/transformations/**
+
+      serverless: true
+
+      environment:
+        dependencies:
+          # We include every dependency defined by pyproject.toml by defining an editable environment
+          # that points to the folder where pyproject.toml is deployed.
+          - --editable ${workspace.file_path}
